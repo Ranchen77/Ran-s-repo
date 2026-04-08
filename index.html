@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Updates — Product Adoption Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --amp-blue: #1F2042;
+    --amp-purple: #6B4FBB;
+    --amp-teal: #00BCD4;
+    --amp-green: #2BD9B2;
+    --amp-orange: #FF6F61;
+    --amp-bg: #F7F8FA;
+    --amp-card: #FFFFFF;
+    --amp-border: #E4E7EC;
+    --amp-text: #1F2042;
+    --amp-muted: #6B7280;
+    --amp-accent-gradient: linear-gradient(135deg, #6B4FBB 0%, #00BCD4 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--amp-bg);
+    color: var(--amp-text);
+    line-height: 1.6;
+  }
+
+  /* ---------- HEADER ---------- */
+  .hero {
+    background: linear-gradient(135deg, #1B1464 0%, #2D2B8E 40%, #6B4FBB 100%);
+    color: #fff;
+    padding: 48px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(107,79,187,.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    color: var(--amp-green);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,.72);
+    max-width: 640px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--amp-border);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-inner a {
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amp-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: .15s;
+  }
+  .nav-inner a:hover,
+  .nav-inner a.active {
+    color: var(--amp-purple);
+    border-bottom-color: var(--amp-purple);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .content { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--amp-border); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--amp-purple);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -.01em;
+  }
+
+  /* ---------- CARDS ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p { font-size: 14px; color: var(--amp-muted); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+  .tag-purple  { background: #EDE9FA; color: #6B4FBB; }
+  .tag-teal    { background: #E0F7FA; color: #00838F; }
+  .tag-orange  { background: #FFF3E0; color: #E65100; }
+  .tag-green   { background: #E8F5E9; color: #2E7D32; }
+
+  /* ---------- PEOPLE ---------- */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .person-info { font-size: 14px; }
+  .person-info .name { font-weight: 600; }
+  .person-info .role { font-size: 12px; color: var(--amp-muted); }
+
+  /* ---------- METRIC CARDS ---------- */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .metric-card {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--amp-purple);
+  }
+  .metric-card.teal  { border-left-color: var(--amp-teal); }
+  .metric-card.green { border-left-color: var(--amp-green); }
+  .metric-card.orange { border-left-color: var(--amp-orange); }
+  .metric-label { font-size: 12px; font-weight: 600; color: var(--amp-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .metric-value { font-size: 20px; font-weight: 700; }
+  .metric-desc  { font-size: 13px; color: var(--amp-muted); margin-top: 4px; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: var(--amp-border);
+  }
+  .timeline-item { position: relative; margin-bottom: 28px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amp-purple);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--amp-purple);
+  }
+  .timeline-item.teal::before   { background: var(--amp-teal); box-shadow: 0 0 0 2px var(--amp-teal); }
+  .timeline-item.green::before  { background: var(--amp-green); box-shadow: 0 0 0 2px var(--amp-green); }
+  .timeline-item.orange::before { background: var(--amp-orange); box-shadow: 0 0 0 2px var(--amp-orange); }
+  .timeline-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .timeline-sub   { font-size: 13px; color: var(--amp-muted); }
+
+  /* ---------- PRINCIPLES ---------- */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .principle {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .principle h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .principle p { font-size: 14px; color: var(--amp-muted); }
+
+  /* ---------- LINKS ---------- */
+  .link-list { list-style: none; }
+  .link-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--amp-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .link-list li:last-child { border-bottom: none; }
+  .link-list a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amp-purple);
+    text-decoration: none;
+  }
+  .link-list a:hover { text-decoration: underline; }
+  .link-meta { font-size: 12px; color: var(--amp-muted); margin-left: auto; }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--amp-muted);
+    border-top: 1px solid var(--amp-border);
+    margin-top: 24px;
+  }
+
+  /* Responsive */
+  /* ---------- ACCORDION ---------- */
+  .digest-list { list-style: none; padding: 0; }
+  .digest-item { border: 1px solid var(--amp-border); border-radius: 10px; margin-bottom: 12px; background: var(--amp-card); overflow: hidden; }
+  .digest-toggle { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; transition: background .15s; }
+  .digest-toggle:hover { background: #f9f8ff; }
+  .digest-arrow { font-size: 12px; color: var(--amp-muted); transition: transform .2s; flex-shrink: 0; }
+  .digest-item.open .digest-arrow { transform: rotate(90deg); }
+  .digest-title { font-size: 15px; font-weight: 600; color: var(--amp-text); }
+  .digest-blurb { font-size: 13px; color: var(--amp-muted); margin-left: auto; white-space: nowrap; }
+  .digest-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .digest-item.open .digest-body { max-height: 4000px; }
+  .digest-inner { padding: 0 20px 20px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    .card-grid, .people-grid, .principle-grid, .metric-row { grid-template-columns: 1fr; }
+    .digest-blurb { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Amplitude Product Development</span>
+    <h1>Product Adoption Team Hub</h1>
+    <p>Centralized home for strategy, org, metrics, weekly updates and operating cadence.</p>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="index.html" class="active">Weekly Updates</a>
+    <a href="overview.html">Team Overview</a>
+    <a href="roadmap.html">Strategy &amp; Roadmap</a>
+    <a href="metrics.html">Metrics &amp; Dashboards</a>
+    <a href="operating.html">Processes &amp; Rituals</a>
+    <a href="jira.html">Jira Board</a>
+    <a href="links.html">Key Links</a>
+  </div>
+</nav>
+
+<div class="content">
+<section id="weekly" style="border-top:none;">
+  <div class="section-label">Scheduled Task &mdash; "Weekly product adoption status update"</div>
+  <h2 class="section-title">Weekly Updates</h2>
+
+  <ul class="digest-list" id="weekly-content">
+
+    <!-- Week of April 7 -->
+    <li class="digest-item open">
+      <button class="digest-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="digest-arrow">&#9654;</span>
+        <span class="digest-title">Weekly update &mdash; Week of April 7, 2026</span>
+        <span class="digest-blurb">PPL V4 launch, CLI Wizard, Q1 WAU lookback</span>
+        <span class="tag tag-green" style="margin:0;">Latest</span>
+      </button>
+      <div class="digest-body">
+        <div class="digest-inner">
+
+          <!-- Cross-Team -->
+          <div style="background:linear-gradient(135deg, #faf9ff 0%, #f0faff 100%); border-radius:8px; padding:16px; margin-bottom:20px;">
+            <h4 style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-muted); margin:0 0 8px;">Cross-Team</h4>
+            <ul style="list-style:none; padding:0; margin:0;">
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">Product Adoption Offsite completed March 31&ndash;April 1. Granola notes shared by Alexander Yoon. Key topics: strategy &amp; goals, org structure &amp; charters, operating cadence changes.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>No Meeting Week</strong> started April 6. All recurring meetings canceled. Goal: determine which meetings are truly necessary.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>AI Week</strong> planning underway &mdash; targeting April 13 kickoff with multiple launches across pods.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">Slack channel audit in progress &mdash; consolidating org vs. team-level channels. <code>#ppl-monetization-framework</code> archived.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">New intern: <strong>Aaryan Biradar</strong> joining May 26&ndash;Sep 11 (CS @ Carleton, AI/ML stream).</li>
+            </ul>
+          </div>
+
+          <!-- Builder Adoption -->
+          <div style="border-left:4px solid var(--amp-purple); padding-left:16px; margin-bottom:20px;">
+            <h4 style="font-size:14px; font-weight:700; color:var(--amp-purple); margin:0 0 8px;">Builder Adoption <span style="font-weight:400; color:var(--amp-muted);">&mdash; Cassie Peretore</span></h4>
+            <ul style="list-style:none; padding:0; margin:0;">
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>CLI Wizard</strong> targeting April 13 launch to kick off AI Week. Auto-detects frameworks, installs SDK, generates instrumentation via Claude. Bug bash on 4/7; soft launch option via NPM + open source discussed.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Quickstart Setup Agent</strong> pushed to ~4/6 due to offsite &amp; bug bash findings. Investing in improved UX for taxonomy generation &rarr; implementation handoff.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">Instrumentation skills released on GitHub marketplace. Coding Agent and Self-Building Agent on track for end of Q2.</li>
+            </ul>
+          </div>
+
+          <!-- Nth User Adoption -->
+          <div style="border-left:4px solid var(--amp-teal); padding-left:16px; margin-bottom:20px;">
+            <h4 style="font-size:14px; font-weight:700; color:#00838F; margin:0 0 8px;">Nth User Adoption <span style="font-weight:400; color:var(--amp-muted);">&mdash; Tommy Keeley</span></h4>
+            <ul style="list-style:none; padding:0; margin:0;">
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Q1 Lookback shared:</strong> WAU hit 66.7k (99.5% of 67k goal). Growth driven by AI and 3rd-party activity. Actions per WAU for ENT up +40% (23 &rarr; 32).</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>% WAU using AI reached 24%</strong> vs. 20% goal. Global Agent, MCP partnerships (Claude, Cursor, Notion, Figma, Outreach) were biggest drivers.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Homepage Global Agent experiment:</strong> +34% relative lift to ENT 7-day Activation. Homepage is #1 entry point for first Global Agent message. Rolled out with GA launch.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Action Tiles experiment:</strong> +10% lift to chart creation, +10% to dashboard creation, +10% to cohort creation. GA&rsquo;d February 1.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>ENT 7-day activation reached 34.9%</strong> vs. 34% goal. New onboarding flow lifted activation +15% and got users to a dashboard 3x faster. Discovered 1/3 of Nth users are engineers.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">7-day AI activation for Nth users doubled from 7% &rarr; 14% with AI introduction into onboarding flows.</li>
+            </ul>
+          </div>
+
+          <!-- PLG & Growth Platform -->
+          <div style="border-left:4px solid var(--amp-orange); padding-left:16px;">
+            <h4 style="font-size:14px; font-weight:700; color:#E65100; margin:0 0 8px;">PLG &amp; Growth Platform / Monetization <span style="font-weight:400; color:var(--amp-muted);">&mdash; William Chin</span></h4>
+            <ul style="list-style:none; padding:0; margin:0;">
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Pricing &amp; Packaging V4 launching April 13.</strong> Plan renaming: Starter V4 &rarr; &ldquo;Free&rdquo;, Scholarship V4 &rarr; &ldquo;Startup&rdquo;.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Free plan:</strong> 2M events/month quota, 10K session replays (10x increase), net-new orgs default to event volume. MTU/EV both visible to all users.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Plus plan:</strong> True PAYG model with two free tiers (2M events or 10K MTU). Overage multiplier reduced from 1.2x &rarr; 1.0x. Volume discounts at higher tiers.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>V3 &rarr; V4 migration:</strong> Monthly &amp; annual-pay-monthly customers migrate April 13 &rarr; new plan May 1 at lower prices. Existing Starter V3 migration planned for Q3/Q4.</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;"><strong>Monetization metrics:</strong> Pricing-to-purchase conversion fell 1.59% &rarr; 1.32%. Free&rarr;Plus conversion dropped ~6% &rarr; ~2%. Annual plan mix trending ~23% (was ~40%).</li>
+              <li style="font-size:14px; color:var(--amp-text); padding:4px 0;">YC Dashboard: Bookface signups rebounded (3 &rarr; 12 monthly uniques in March). Scholarship approvals remain volatile.</li>
+            </ul>
+          </div>
+
+          <!-- Metrics Summary -->
+          <div style="background:linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 100%); border-radius:10px; padding:20px; margin-top:24px; border:1px solid #e0d8f0;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+              <span style="font-size:18px;">📊</span>
+              <h4 style="font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-purple); margin:0;">Metrics Snapshot</h4>
+              <a href="https://app.amplitude.com/analytics/amplitude/dashboard/wljx3bw8" target="_blank" style="margin-left:auto; font-size:12px; color:var(--amp-purple); text-decoration:none; border:1px solid var(--amp-purple); border-radius:4px; padding:2px 8px;">Open Dashboard &rarr;</a>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:16px;">
+
+              <!-- Acquisition -->
+              <div style="background:white; border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-muted); margin-bottom:8px;">Acquisition</div>
+                <div style="font-size:13px; color:var(--amp-text); line-height:1.7;">
+                  <strong>35.6k</strong> unique site visitors/wk <span style="color:#EF4444; font-size:12px;">&#9660; 13.7%</span><br>
+                  <strong>1.76k</strong> starter signups/wk <span style="color:#EF4444; font-size:12px;">&#9660; 0.2%</span><br>
+                  <span style="font-size:12px; color:var(--amp-muted);">Business email: 540/wk (&#9660; 9.1%)</span>
+                </div>
+              </div>
+
+              <!-- Setup -->
+              <div style="background:white; border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-muted); margin-bottom:8px;">Setup &amp; Activation</div>
+                <div style="font-size:13px; color:var(--amp-text); line-height:1.7;">
+                  <strong>25.1%</strong> data setup in first 7 days<br>
+                  <strong>25.8%</strong> data setup in first 30 days<br>
+                  <strong>21.0%</strong> signup &rarr; setup &rarr; activation (30d)<br>
+                  <span style="font-size:12px; color:var(--amp-muted);">YoY: 21.5% vs 18.8% (+2.7pp)</span>
+                </div>
+              </div>
+
+              <!-- Engagement -->
+              <div style="background:white; border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-muted); margin-bottom:8px;">Engagement</div>
+                <div style="font-size:13px; color:var(--amp-text); line-height:1.7;">
+                  <strong>64.7k</strong> WAU (platform)<br>
+                  <strong>38.3k</strong> WAU (ENT GTM)<br>
+                  WAU/org: PLG 2.16 &middot; Growth 12.5 &middot; ENT 41<br>
+                  <span style="font-size:12px; color:var(--amp-muted);">PLG habit users: 16.0% (4.56k)</span>
+                </div>
+              </div>
+
+              <!-- Retention -->
+              <div style="background:white; border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--amp-muted); margin-bottom:8px;">Retention</div>
+                <div style="font-size:13px; color:var(--amp-text); line-height:1.7;">
+                  <strong>94%</strong> paid retention (M1+, L3M avg)<br>
+                  Best onboarding cohort: <strong>46% W8</strong> (Feb 9)<br>
+                  <span style="font-size:12px; color:var(--amp-muted);">Nth user activation (30d): ~30&ndash;40%</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="font-size:11px; color:var(--amp-muted); text-align:right;">
+              Source: <a href="https://app.amplitude.com/analytics/amplitude/dashboard/wljx3bw8" target="_blank" style="color:var(--amp-purple); text-decoration:none;">Product Adoption &ndash; Weekly Metrics dashboard</a> &middot; Data as of week ending Apr 5
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </li>
+
+    <!-- Future digests will be added as new <li class="digest-item"> entries above this comment -->
+
+  </ul>
+</section>
+</div>
+
+<footer class="footer">
+  Product Adoption Team Hub &mdash; Amplitude &middot; Last generated April 7, 2026
+</footer>
+</body>
+</html>

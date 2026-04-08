@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Links — Product Adoption Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --amp-blue: #1F2042;
+    --amp-purple: #6B4FBB;
+    --amp-teal: #00BCD4;
+    --amp-green: #2BD9B2;
+    --amp-orange: #FF6F61;
+    --amp-bg: #F7F8FA;
+    --amp-card: #FFFFFF;
+    --amp-border: #E4E7EC;
+    --amp-text: #1F2042;
+    --amp-muted: #6B7280;
+    --amp-accent-gradient: linear-gradient(135deg, #6B4FBB 0%, #00BCD4 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--amp-bg);
+    color: var(--amp-text);
+    line-height: 1.6;
+  }
+
+  /* ---------- HEADER ---------- */
+  .hero {
+    background: linear-gradient(135deg, #1B1464 0%, #2D2B8E 40%, #6B4FBB 100%);
+    color: #fff;
+    padding: 48px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(107,79,187,.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    color: var(--amp-green);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,.72);
+    max-width: 640px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--amp-border);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-inner a {
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amp-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: .15s;
+  }
+  .nav-inner a:hover,
+  .nav-inner a.active {
+    color: var(--amp-purple);
+    border-bottom-color: var(--amp-purple);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .content { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--amp-border); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--amp-purple);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -.01em;
+  }
+
+  /* ---------- CARDS ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p { font-size: 14px; color: var(--amp-muted); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+  .tag-purple  { background: #EDE9FA; color: #6B4FBB; }
+  .tag-teal    { background: #E0F7FA; color: #00838F; }
+  .tag-orange  { background: #FFF3E0; color: #E65100; }
+  .tag-green   { background: #E8F5E9; color: #2E7D32; }
+
+  /* ---------- PEOPLE ---------- */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .person-info { font-size: 14px; }
+  .person-info .name { font-weight: 600; }
+  .person-info .role { font-size: 12px; color: var(--amp-muted); }
+
+  /* ---------- METRIC CARDS ---------- */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .metric-card {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--amp-purple);
+  }
+  .metric-card.teal  { border-left-color: var(--amp-teal); }
+  .metric-card.green { border-left-color: var(--amp-green); }
+  .metric-card.orange { border-left-color: var(--amp-orange); }
+  .metric-label { font-size: 12px; font-weight: 600; color: var(--amp-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .metric-value { font-size: 20px; font-weight: 700; }
+  .metric-desc  { font-size: 13px; color: var(--amp-muted); margin-top: 4px; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: var(--amp-border);
+  }
+  .timeline-item { position: relative; margin-bottom: 28px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amp-purple);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--amp-purple);
+  }
+  .timeline-item.teal::before   { background: var(--amp-teal); box-shadow: 0 0 0 2px var(--amp-teal); }
+  .timeline-item.green::before  { background: var(--amp-green); box-shadow: 0 0 0 2px var(--amp-green); }
+  .timeline-item.orange::before { background: var(--amp-orange); box-shadow: 0 0 0 2px var(--amp-orange); }
+  .timeline-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .timeline-sub   { font-size: 13px; color: var(--amp-muted); }
+
+  /* ---------- PRINCIPLES ---------- */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .principle {
+    background: var(--amp-card);
+    border: 1px solid var(--amp-border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .principle h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .principle p { font-size: 14px; color: var(--amp-muted); }
+
+  /* ---------- LINKS ---------- */
+  .link-list { list-style: none; }
+  .link-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--amp-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .link-list li:last-child { border-bottom: none; }
+  .link-list a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amp-purple);
+    text-decoration: none;
+  }
+  .link-list a:hover { text-decoration: underline; }
+  .link-meta { font-size: 12px; color: var(--amp-muted); margin-left: auto; }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--amp-muted);
+    border-top: 1px solid var(--amp-border);
+    margin-top: 24px;
+  }
+
+  /* Responsive */
+  /* ---------- ACCORDION ---------- */
+  .digest-list { list-style: none; padding: 0; }
+  .digest-item { border: 1px solid var(--amp-border); border-radius: 10px; margin-bottom: 12px; background: var(--amp-card); overflow: hidden; }
+  .digest-toggle { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; transition: background .15s; }
+  .digest-toggle:hover { background: #f9f8ff; }
+  .digest-arrow { font-size: 12px; color: var(--amp-muted); transition: transform .2s; flex-shrink: 0; }
+  .digest-item.open .digest-arrow { transform: rotate(90deg); }
+  .digest-title { font-size: 15px; font-weight: 600; color: var(--amp-text); }
+  .digest-blurb { font-size: 13px; color: var(--amp-muted); margin-left: auto; white-space: nowrap; }
+  .digest-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .digest-item.open .digest-body { max-height: 4000px; }
+  .digest-inner { padding: 0 20px 20px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    .card-grid, .people-grid, .principle-grid, .metric-row { grid-template-columns: 1fr; }
+    .digest-blurb { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Amplitude Product Development</span>
+    <h1>Product Adoption Team Hub</h1>
+    <p>Centralized home for strategy, org, metrics, weekly updates and operating cadence.</p>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="index.html">Weekly Updates</a>
+    <a href="overview.html">Team Overview</a>
+    <a href="roadmap.html">Strategy &amp; Roadmap</a>
+    <a href="metrics.html">Metrics &amp; Dashboards</a>
+    <a href="operating.html">Processes &amp; Rituals</a>
+    <a href="jira.html">Jira Board</a>
+    <a href="links.html" class="active">Key Links</a>
+  </div>
+</nav>
+
+<div class="content">
+<section id="links" style="border-top:none;">
+  <div class="section-label">Quick Access</div>
+  <h2 class="section-title">Key Links</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Confluence &amp; Docs</h3>
+      <ul class="link-list">
+        <li><span>&#128196;</span> <a href="https://amplitude.atlassian.net/wiki/spaces/GROWTH/overview" target="_blank">Growth Wiki Space</a></li>
+        <li><span>&#128197;</span> <a href="https://amplitude.atlassian.net/wiki/spaces/GROWTH/overview" target="_blank">Weekly Kickoffs &amp; Check-ins</a></li>
+        <li><span>&#128214;</span> <a href="https://docs.google.com/presentation/d/1PVkiB9untBMkN6GbYFAWdE3aDKXsIOFjaOUQ0vUkPJs/edit" target="_blank">Product Adoption Offsite Deck (March 2026)</a></li>
+        <li><span>&#128203;</span> <a href="https://docs.google.com/document/d/16uTtxtJ_W6HqxSmTpKNXCLol7toX7t8inwG_FujfI4I/edit" target="_blank">Team Charter Document</a> <span class="link-meta">Needs access grant</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Jira &amp; Tracking</h3>
+      <ul class="link-list">
+        <li><span>&#128202;</span> <a href="https://amplitude.atlassian.net/jira/software/c/projects/GROWTH/boards/66" target="_blank">Growth Kanban Board</a></li>
+        <li><span>&#128203;</span> <a href="https://amplitude.atlassian.net/jira/software/c/projects/GROWTH/boards/66/backlog" target="_blank">Backlog</a></li>
+        <li><span>&#128200;</span> <a href="https://amplitude.atlassian.net/jira/software/c/projects/GROWTH/boards/66/reports" target="_blank">Reports</a></li>
+        <li><span>&#128197;</span> <a href="https://amplitude.atlassian.net/jira/software/c/projects/GROWTH/boards/66/timeline" target="_blank">Timeline</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Dashboards &amp; Analytics</h3>
+      <ul class="link-list">
+        <li><span>&#128202;</span> <a href="https://app.amplitude.com/analytics/amplitude/dashboard/wljx3bw8" target="_blank">Product Adoption &ndash; Weekly Metrics</a> <span class="link-meta">Owned by Snehith Soman</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Slack Channels</h3>
+      <ul class="link-list">
+        <li><span>&#128172;</span> <a href="https://amplitude.slack.com/archives/CFTA1GCCB" target="_blank">#pd-product-adoption-internal</a> <span class="link-meta">Team updates &amp; FYIs</span></li>
+        <li><span>&#128172;</span> <a href="https://amplitude.slack.com/archives/C09GXQRTSJV" target="_blank">#pd-product-adoption-leads</a> <span class="link-meta">Leads sync</span></li>
+        <li><span>&#128172;</span> <a href="https://amplitude.slack.com/archives/CBYVCK9RD" target="_blank">#pillar-product-adoption</a> <span class="link-meta">Public pillar channel</span></li>
+        <li><span>&#128172;</span> <a href="https://amplitude.slack.com/archives/C06N1AUMA3C" target="_blank">#plg-growth-platform-team</a> <span class="link-meta">Growth Platform pod</span></li>
+        <li><span>&#128172;</span> <a href="https://amplitude.slack.com/archives/C0ANKV9TQUA" target="_blank">#product-adoption-offsite-2026</a> <span class="link-meta">Offsite planning</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Recent Activity (Confluence)</h3>
+      <ul class="link-list">
+        <li><span>&#128221;</span> <a href="#">Microsoft Marketplace Teams Submission Logs</a> <span class="link-meta">Marvin Liu &middot; Apr 7</span></li>
+        <li><span>&#128221;</span> <a href="#">PLG On-Call Log 03/30/2026</a> <span class="link-meta">Dillon Yao &middot; Apr 6</span></li>
+        <li><span>&#128221;</span> <a href="#">EU Teams Bot Marketplace Proposal</a> <span class="link-meta">Marvin Liu &middot; Apr 1</span></li>
+        <li><span>&#128221;</span> <a href="#">Shopify Feedback</a> <span class="link-meta">Audrey Liu &middot; Mar 31</span></li>
+        <li><span>&#128221;</span> <a href="#">PLG On-Call Log 03/23/2026</a> <span class="link-meta">Boogie Cigdemoglu &middot; Mar 30</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="footer">
+  Product Adoption Team Hub &mdash; Amplitude &middot; Last generated April 7, 2026
+</footer>
+</body>
+</html>
